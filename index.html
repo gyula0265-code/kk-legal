@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>|KK| LEGAL Ügyvédi Társulás</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #b8935a;
+    --gold-light: #d4aa76;
+    --gold-dark: #8a6a38;
+    --dark: #0e0e0e;
+    --dark-2: #141414;
+    --dark-3: #1c1c1c;
+    --dark-4: #242424;
+    --text: #e8e4dc;
+    --text-muted: #9a9690;
+    --text-dim: #6a6660;
+    --border: rgba(184,147,90,0.18);
+    --border-light: rgba(184,147,90,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Figtree', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(14,14,14,0.95), transparent);
+    transition: background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(14,14,14,0.98);
+    border-bottom: 0.5px solid var(--border);
+    padding: 16px 60px;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .logo span { color: var(--text); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-lang {
+    display: flex;
+    gap: 10px;
+  }
+  .nav-lang button {
+    background: none;
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Figtree', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .nav-lang button:hover, .nav-lang button.active {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(184,147,90,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(184,147,90,0.04) 0%, transparent 50%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(184,147,90,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(184,147,90,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+    animation: heroIn 1.2s ease forwards;
+  }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin-bottom: 52px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    font-family: 'Figtree', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid var(--border);
+    font-family: 'Figtree', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    gap: 56px;
+    animation: heroIn 1.2s 0.3s ease forwards;
+    opacity: 0;
+  }
+  .hero-stat {
+    text-align: right;
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* SECTION COMMON */
+  section { padding: 120px 60px; }
+
+  .section-header {
+    margin-bottom: 80px;
+  }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+  .section-eyebrow span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* ABOUT */
+  #about {
+    background: var(--dark-2);
+    border-top: 0.5px solid var(--border-light);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-muted);
+  }
+  .about-body p + p { margin-top: 20px; }
+
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .about-feature {
+    padding: 28px 0;
+    border-bottom: 0.5px solid var(--border-light);
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .about-feature:first-child { border-top: 0.5px solid var(--border-light); }
+  .about-feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--gold);
+    min-width: 36px;
+    padding-top: 2px;
+  }
+  .about-feature-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .about-feature-body {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  /* PRACTICE */
+  #practice {
+    background: var(--dark);
+  }
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-light);
+    border: 0.5px solid var(--border-light);
+  }
+  .practice-item {
+    background: var(--dark);
+    padding: 48px 40px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .practice-item:hover { background: var(--dark-3); }
+  .practice-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .practice-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .practice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .practice-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text-dim);
+  }
+
+  /* TEAM */
+  #team {
+    background: var(--dark-2);
+    border-top: 0.5px solid var(--border-light);
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .team-card {
+    background: var(--dark-3);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .team-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+  .team-avatar {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dark-4);
+    border-bottom: 0.5px solid var(--border-light);
+    position: relative;
+    overflow: hidden;
+  }
+  .team-avatar-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    opacity: 0.6;
+  }
+  .team-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--dark-3));
+  }
+  .team-card-body {
+    padding: 24px;
+  }
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .team-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .team-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+    border: 0.5px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+  .team-langs {
+    display: flex;
+    gap: 8px;
+  }
+  .lang-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: rgba(184,147,90,0.1);
+    padding: 3px 9px;
+    border-radius: 1px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--dark-3);
+    border: 0.5px solid var(--border);
+    max-width: 760px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 2px;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    margin: 16px 20px 0 0;
+    z-index: 10;
+    background: var(--dark-4);
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    font-size: 18px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  .modal-header {
+    padding: 48px 48px 32px;
+    border-bottom: 0.5px solid var(--border-light);
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+  }
+  .modal-initials {
+    width: 72px; height: 72px;
+    background: var(--dark-4);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .modal-header-info {}
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .modal-role {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .modal-body {
+    padding: 40px 48px;
+  }
+  .modal-bio {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .modal-section-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+
+  .modal-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-list li {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .modal-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dark);
+    font-size: 11px;
+  }
+
+  .modal-exp-item {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+  .modal-exp-year {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gold-dark);
+    min-width: 80px;
+    letter-spacing: 0.04em;
+    padding-top: 1px;
+  }
+  .modal-exp-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* OFFICES */
+  #offices {
+    background: var(--dark);
+  }
+  .offices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .office-card {
+    background: var(--dark-3);
+    border: 0.5px solid var(--border);
+    padding: 40px;
+    border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+  .office-card:hover { border-color: var(--gold-dark); }
+  .office-city {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .office-addr {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .office-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .office-contact-name {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .office-contact-phone {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--dark-2);
+    border-top: 0.5px solid var(--border-light);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .form-input, .form-textarea {
+    background: var(--dark-3);
+    border: 0.5px solid var(--border);
+    color: var(--text);
+    font-family: 'Figtree', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    padding: 14px 18px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  input::placeholder, textarea::placeholder { color: var(--text-dim); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 0.5px solid var(--border-light);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
+  }
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 32px; }
+    nav.scrolled { padding: 14px 32px; }
+    .hero { padding: 0 32px; }
+    section { padding: 80px 32px; }
+    footer { padding: 32px; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .practice-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 20px; }
+    section { padding: 60px 20px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
+    .team-grid, .offices-grid { grid-template-columns: 1fr; }
+    .practice-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal-header { padding: 32px; }
+    .modal-body { padding: 28px 32px; }
+    .modal-cols { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">|KK| <span>LEGAL</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Rólunk</a></li>
+    <li><a href="#practice">Szakterületek</a></li>
+    <li><a href="#team">Csapatunk</a></li>
+    <li><a href="#offices">Irodáink</a></li>
+    <li><a href="#contact">Kapcsolat</a></li>
+  </ul>
+  <div class="nav-lang">
+    <button class="active" onclick="setLang('hu')">HU</button>
+    <button onclick="setLang('de')">DE</button>
+    <button onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span data-hu="Ügyvédi Társulás · Budapest · Budaörs · Sopron" data-de="Rechtsanwaltskanzlei · Budapest · Budaörs · Sopron" data-en="Law Firm · Budapest · Budaörs · Sopron">Ügyvédi Társulás · Budapest · Budaörs · Sopron</span>
+    </div>
+    <h1 data-hu="Jogi képviselet,<br>melyre <em>számíthat</em>" data-de="Rechtliche Vertretung,<br>auf die Sie <em>zählen</em> können" data-en="Legal representation<br>you can <em>rely on</em>">Jogi képviselet,<br>melyre <em>számíthat</em></h1>
+    <p class="hero-desc" data-hu="Személyre szabott, magas szakmai színvonalú jogi szolgáltatások polgári jog, gazdasági és kereskedelmi jog területén — magyar, angol és német nyelven." data-de="Maßgeschneiderte, hochwertige Rechtsdienstleistungen im Zivil-, Wirtschafts- und Handelsrecht — auf Ungarisch, Englisch und Deutsch." data-en="Tailor-made, high-quality legal services in civil law, commercial and business law — in Hungarian, English and German.">Személyre szabott, magas szakmai színvonalú jogi szolgáltatások polgári jog, gazdasági és kereskedelmi jog területén — magyar, angol és német nyelven.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary" data-hu="Kapcsolatfelvétel" data-de="Kontakt aufnehmen" data-en="Get in touch">Kapcsolatfelvétel</a>
+      <a href="#team" class="btn-outline" data-hu="Ismerjük meg csapatunkat" data-de="Unser Team kennenlernen" data-en="Meet our team">Ismerjük meg csapatunkat</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">4</div>
+      <div class="hero-stat-label" data-hu="Partner" data-de="Partner" data-en="Partners">Partner</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label" data-hu="Iroda" data-de="Büros" data-en="Offices">Iroda</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label" data-hu="Nyelv" data-de="Sprachen" data-en="Languages">Nyelv</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span data-hu="Rólunk" data-de="Über uns" data-en="About us">Rólunk</span></div>
+    <h2 class="section-title" data-hu="Közel másfél évtizedes<br><em>közös tapasztalat</em>" data-de="Fast eineinhalb Jahrzehnte<br><em>gemeinsamer Erfahrung</em>" data-en="Nearly a decade and a half<br>of <em>shared expertise</em>">Közel másfél évtizedes<br><em>közös tapasztalat</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal">
+      <p data-hu="A |KK| LEGAL Ügyvédi Társulást – mely nemzetközi és hazai ügyfélkör számára nyújt szolgáltatásokat a polgári jog, gazdasági és kereskedelmi jog, valamint a kapcsolódó jogterületek teljes spektrumán – a tizedik éve együttműködő dr. Kőrösy Gyula, dr. Kató Zoltán és dr. Alexi Judit ügyvédek hozták létre, majd 2019-ben csatlakozott hozzájuk Dr. Németh Tamás István ügyvéd." data-de="Die Rechtsanwaltssozietät |KK| LEGAL, die ein internationales und inländisches Klientel auf dem gesamten Spektrum des Zivilrechts, des Wirtschafts- und Handelsrechts sowie verwandter Rechtsgebiete betreut, wurde von den seit zehn Jahren zusammenarbeitenden Rechtsanwälten Dr. Gyula Kőrösy, Dr. Zoltán Kató und Dr. Judit Alexi gegründet, denen sich 2019 Rechtsanwalt Dr. Tamás István Németh anschloss." data-en="The |KK| LEGAL Law Firm – providing services to an international and domestic client base across the full spectrum of civil law, commercial and business law, and related legal areas – was founded by attorneys Dr. Gyula Kőrösy, Dr. Zoltán Kató and Dr. Judit Alexi, who had already been working together for a decade, and was joined in 2019 by attorney Dr. Tamás István Németh.">A |KK| LEGAL Ügyvédi Társulást – mely nemzetközi és hazai ügyfélkör számára nyújt szolgáltatásokat a polgári jog, gazdasági és kereskedelmi jog, valamint a kapcsolódó jogterületek teljes spektrumán – a tizedik éve együttműködő dr. Kőrösy Gyula, dr. Kató Zoltán és dr. Alexi Judit ügyvédek hozták létre, majd 2019-ben csatlakozott hozzájuk Dr. Németh Tamás István ügyvéd.</p>
+      <p data-hu="Társulásunk a magyar mellett angol és német nyelven is naprakész szaktudással áll az ügyfelek rendelkezésére legyen szó jogi tanácsadásról vagy bíróságok, hatóságok előtti képviseletről." data-de="Unsere Kanzlei steht unseren Mandanten neben Ungarisch auch auf Englisch und Deutsch mit aktuellem Fachwissen zur Verfügung, sei es bei der Rechtsberatung oder der Vertretung vor Gerichten und Behörden." data-en="Our firm is available to clients not only in Hungarian but also in English and German with up-to-date expertise, whether for legal advice or representation before courts and authorities.">Társulásunk a magyar mellett angol és német nyelven is naprakész szaktudással áll az ügyfelek rendelkezésére legyen szó jogi tanácsadásról vagy bíróságok, hatóságok előtti képviseletről.</p>
+    </div>
+    <div class="about-features reveal">
+      <div class="about-feature">
+        <div class="about-feature-num">01</div>
+        <div>
+          <div class="about-feature-title" data-hu="Személyre szabott megközelítés" data-de="Maßgeschneiderter Ansatz" data-en="Tailored approach">Személyre szabott megközelítés</div>
+          <div class="about-feature-body" data-hu="Túlbürokratizáltságot kerülve, a nemzetközi ügyvédi irodák standardjának megfelelő, megfontolt szakmaiságot szem előtt tartva." data-de="Bürokratiearm und mit durchdachter Professionalität entsprechend den Standards internationaler Kanzleien." data-en="Avoiding over-bureaucratization while maintaining the considered professionalism of international law firm standards.">Túlbürokratizáltságot kerülve, a nemzetközi ügyvédi irodák standardjának megfelelő, megfontolt szakmaiságot szem előtt tartva.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-num">02</div>
+        <div>
+          <div class="about-feature-title" data-hu="Háromnyelvű tanácsadás" data-de="Dreisprachige Beratung" data-en="Trilingual advisory">Háromnyelvű tanácsadás</div>
+          <div class="about-feature-body" data-hu="Magyar, angol és német nyelvű jogi képviselet, határon átnyúló ügyekben is." data-de="Rechtliche Vertretung auf Ungarisch, Englisch und Deutsch, auch in grenzüberschreitenden Angelegenheiten." data-en="Legal representation in Hungarian, English and German, including in cross-border matters.">Magyar, angol és német nyelvű jogi képviselet, határon átnyúló ügyekben is.</div>
+        </div>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-num">03</div>
+        <div>
+          <div class="about-feature-title" data-hu="Hosszútávú partnerség" data-de="Langfristige Partnerschaft" data-en="Long-term partnership">Hosszútávú partnerség</div>
+          <div class="about-feature-body" data-hu="Ügyfeleink számára hosszútávon fenntartható, partneri együttműködést kínálunk optimális díjazási konstrukcióval." data-de="Wir bieten unseren Mandanten eine langfristig nachhaltige Partnerschaft mit optimalen Vergütungsstrukturen." data-en="We offer clients a long-term sustainable partnership with an optimal fee structure.">Ügyfeleink számára hosszútávon fenntartható, partneri együttműködést kínálunk optimális díjazási konstrukcióval.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section id="practice">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span data-hu="Szakterületek" data-de="Tätigkeitsbereiche" data-en="Practice Areas">Szakterületek</span></div>
+    <h2 class="section-title" data-hu="Átfogó jogi <em>szakértelem</em>" data-de="Umfassende rechtliche <em>Expertise</em>" data-en="Comprehensive legal <em>expertise</em>">Átfogó jogi <em>szakértelem</em></h2>
+  </div>
+  <div class="practice-grid reveal">
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="practice-name" data-hu="Társasági jog" data-de="Gesellschaftsrecht" data-en="Corporate Law">Társasági jog</div>
+      <div class="practice-desc" data-hu="Társasági jogi struktúrák kialakítása, cégjogi változások levezénylése, M&A tranzakciók." data-de="Gestaltung gesellschaftsrechtlicher Strukturen, Begleitung gesellschaftsrechtlicher Änderungen, M&A-Transaktionen." data-en="Structuring corporate entities, managing corporate changes, M&A transactions.">Társasági jogi struktúrák kialakítása, cégjogi változások levezénylése, M&A tranzakciók.</div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="practice-name" data-hu="Ingatlanjog" data-de="Immobilienrecht" data-en="Real Estate Law">Ingatlanjog</div>
+      <div class="practice-desc" data-hu="Ingatlanügyletek, adásvétel, bérleti és üzemeltetési szerződések, ingatlan beruházási dokumentáció." data-de="Immobilientransaktionen, Kauf, Miet- und Betriebsverträge, Dokumentation von Immobilieninvestitionen." data-en="Property transactions, purchase, rental and operational contracts, real estate investment documentation.">Ingatlanügyletek, adásvétel, bérleti és üzemeltetési szerződések, ingatlan beruházási dokumentáció.</div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="practice-name" data-hu="Munkajog" data-de="Arbeitsrecht" data-en="Labour Law">Munkajog</div>
+      <div class="practice-desc" data-hu="Munkaszerződések, felmondások, vitarendezés, munkavállalói képviselet bíróságok előtt." data-de="Arbeitsverträge, Kündigungen, Streitbeilegung, Arbeitnehmervertretung vor Gerichten." data-en="Employment contracts, terminations, dispute resolution, employee representation before courts.">Munkaszerződések, felmondások, vitarendezés, munkavállalói képviselet bíróságok előtt.</div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="practice-name" data-hu="Kereskedelmi jog" data-de="Handelsrecht" data-en="Commercial Law">Kereskedelmi jog</div>
+      <div class="practice-desc" data-hu="Kereskedelmi ügyletek, szerződéses konstrukciók kialakítása, kárrendezés, napi operatív tanácsadás." data-de="Handelsgeschäfte, Vertragsgestaltung, Schadensabwicklung, tägliche operative Beratung." data-en="Commercial transactions, contract structuring, claims management, daily operational advice.">Kereskedelmi ügyletek, szerződéses konstrukciók kialakítása, kárrendezés, napi operatív tanácsadás.</div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="practice-name" data-hu="EU jog & Megfelelés" data-de="EU-Recht & Compliance" data-en="EU Law & Compliance">EU jog & Megfelelés</div>
+      <div class="practice-desc" data-hu="Határon átnyúló ügyek, EU-s szabályozás, belső kontrollrendszerek kialakítása, adatvédelem (GDPR)." data-de="Grenzüberschreitende Angelegenheiten, EU-Recht, Aufbau interner Kontrollsysteme, Datenschutz (DSGVO)." data-en="Cross-border matters, EU regulation, internal control system development, data protection (GDPR).">Határon átnyúló ügyek, EU-s szabályozás, belső kontrollrendszerek kialakítása, adatvédelem (GDPR).</div>
+    </div>
+    <div class="practice-item">
+      <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <div class="practice-name" data-hu="Peres képviselet" data-de="Prozessvertretung" data-en="Litigation">Peres képviselet</div>
+      <div class="practice-desc" data-hu="Bíróságok és hatóságok előtti képviselet, peres és peren kívüli jogérvényesítés, öröklési ügyek." data-de="Vertretung vor Gerichten und Behörden, gerichtliche und außergerichtliche Rechtsdurchsetzung, Erbschaftsangelegenheiten." data-en="Representation before courts and authorities, litigation and out-of-court enforcement, inheritance matters.">Bíróságok és hatóságok előtti képviselet, peres és peren kívüli jogérvényesítés, öröklési ügyek.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span data-hu="Csapatunk" data-de="Unser Team" data-en="Our Team">Csapatunk</span></div>
+    <h2 class="section-title" data-hu="Tapasztalt <em>szakemberek</em>" data-de="Erfahrene <em>Experten</em>" data-en="Experienced <em>professionals</em>">Tapasztalt <em>szakemberek</em></h2>
+  </div>
+  <div class="team-grid">
+
+    <div class="team-card reveal" onclick="openModal('alexi')">
+      <div class="team-avatar" style="padding:0;">
+        <img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="Dr. Alexi Judit">
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Alexi Judit</div>
+        <div class="team-title" data-hu="Ügyvéd · Partner" data-de="Rechtsanwältin · Partnerin" data-en="Attorney at Law · Partner">Ügyvéd · Partner</div>
+        <div class="team-specialties">
+          <span class="tag" data-hu="Megfelelés" data-de="Compliance" data-en="Compliance">Megfelelés</span>
+          <span class="tag" data-hu="Ingatlanjog" data-de="Immobilienrecht" data-en="Real Estate">Ingatlanjog</span>
+          <span class="tag" data-hu="Adatvédelem" data-de="Datenschutz" data-en="Data Protection">Adatvédelem</span>
+        </div>
+        <div class="team-langs">
+          <span class="lang-badge">HU</span>
+          <span class="lang-badge">DE</span>
+          <span class="lang-badge">EN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card reveal" onclick="openModal('kato')">
+      <div class="team-avatar" style="padding:0;">
+        <img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="Dr. Kató Zoltán">
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Kató Zoltán</div>
+        <div class="team-title" data-hu="Ügyvéd · Partner" data-de="Rechtsanwalt · Partner" data-en="Attorney at Law · Partner">Ügyvéd · Partner</div>
+        <div class="team-specialties">
+          <span class="tag" data-hu="Társasági jog" data-de="Gesellschaftsrecht" data-en="Corporate Law">Társasági jog</span>
+          <span class="tag" data-hu="Kereskedelmi jog" data-de="Handelsrecht" data-en="Commercial Law">Kereskedelmi jog</span>
+          <span class="tag" data-hu="Ingatlanjog" data-de="Immobilienrecht" data-en="Real Estate">Ingatlanjog</span>
+        </div>
+        <div class="team-langs">
+          <span class="lang-badge">HU</span>
+          <span class="lang-badge">EN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card reveal" onclick="openModal('korosy')">
+      <div class="team-avatar" style="padding:0;">
+        <img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="Dr. Kőrösy Gyula">
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Kőrösy Gyula</div>
+        <div class="team-title" data-hu="Ügyvéd · Partner" data-de="Rechtsanwalt · Partner" data-en="Attorney at Law · Partner">Ügyvéd · Partner</div>
+        <div class="team-specialties">
+          <span class="tag" data-hu="Kereskedelmi jog" data-de="Handelsrecht" data-en="Commercial Law">Kereskedelmi jog</span>
+          <span class="tag">M&A</span>
+          <span class="tag" data-hu="EU jog" data-de="EU-Recht" data-en="EU Law">EU jog</span>
+        </div>
+        <div class="team-langs">
+          <span class="lang-badge">HU</span>
+          <span class="lang-badge">DE</span>
+          <span class="lang-badge">EN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-card reveal" onclick="openModal('nemeth')">
+      <div class="team-avatar" style="padding:0;">
+        <img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="Dr. Németh Tamás István">
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Németh Tamás István</div>
+        <div class="team-title" data-hu="Ügyvéd · Partner" data-de="Rechtsanwalt · Partner" data-en="Attorney at Law · Partner">Ügyvéd · Partner</div>
+        <div class="team-specialties">
+          <span class="tag" data-hu="Ingatlanjog" data-de="Immobilienrecht" data-en="Real Estate">Ingatlanjog</span>
+          <span class="tag" data-hu="Öröklési jog" data-de="Erbrecht" data-en="Inheritance">Öröklési jog</span>
+          <span class="tag" data-hu="EU jog" data-de="EU-Recht" data-en="EU Law">EU jog</span>
+        </div>
+        <div class="team-langs">
+          <span class="lang-badge">HU</span>
+          <span class="lang-badge">DE</span>
+          <span class="lang-badge">EN</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OFFICES -->
+<section id="offices">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span data-hu="Irodáink" data-de="Unsere Büros" data-en="Our Offices">Irodáink</span></div>
+    <h2 class="section-title" data-hu="Három városban <em>elérhető</em>" data-de="In drei Städten <em>erreichbar</em>" data-en="Available in <em>three cities</em>">Három városban <em>elérhető</em></h2>
+  </div>
+  <div class="offices-grid">
+    <div class="office-card reveal">
+      <div class="office-city">Budapest</div>
+      <div class="office-addr">H-1126 Budapest<br>Apor Vilmos tér 25–26.</div>
+      <div class="office-contacts">
+        <div>
+          <div class="office-contact-name">Dr. Kató Zoltán</div>
+          <div class="office-contact-phone">+36 30 396 6451</div>
+        </div>
+        <div>
+          <div class="office-contact-name">Dr. Kőrösy Gyula</div>
+          <div class="office-contact-phone">+36 30 324 1732</div>
+        </div>
+      </div>
+    </div>
+    <div class="office-card reveal">
+      <div class="office-city">Budaörs</div>
+      <div class="office-addr">H-2040 Budaörs<br>Szabadság út 27.</div>
+      <div class="office-contacts">
+        <div>
+          <div class="office-contact-name">Dr. Alexi Judit</div>
+          <div class="office-contact-phone">+36 20 371 2888</div>
+        </div>
+      </div>
+    </div>
+    <div class="office-card reveal">
+      <div class="office-city">Sopron</div>
+      <div class="office-addr">H-9400 Sopron<br>Malompatak u. 10.</div>
+      <div class="office-contacts">
+        <div>
+          <div class="office-contact-name">Dr. Kőrösy Gyula</div>
+          <div class="office-contact-phone">+36 30 324 1732</div>
+        </div>
+        <div>
+          <div class="office-contact-name">Dr. Németh Tamás István</div>
+          <div class="office-contact-phone">+36 20 410 4818</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-eyebrow"><span data-hu="Kapcsolat" data-de="Kontakt" data-en="Contact">Kapcsolat</span></div>
+    <h2 class="section-title" data-hu="Vegye fel velünk <em>a kapcsolatot</em>" data-de="Nehmen Sie <em>Kontakt auf</em>" data-en="Get in <em>touch with us</em>">Vegye fel velünk <em>a kapcsolatot</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-desc" data-hu="Amennyiben jogi tanácsadásra vagy képviseletre van szüksége, állunk rendelkezésére. Írjon nekünk és visszajelzünk Önnek mielőbb." data-de="Wenn Sie rechtliche Beratung oder Vertretung benötigen, stehen wir Ihnen zur Verfügung. Schreiben Sie uns und wir melden uns so bald wie möglich bei Ihnen." data-en="If you need legal advice or representation, we are at your service. Write to us and we will get back to you as soon as possible.">Amennyiben jogi tanácsadásra vagy képviseletre van szüksége, állunk rendelkezésére. Írjon nekünk és visszajelzünk Önnek mielőbb.</p>
+    </div>
+    <div class="reveal">
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-hu="Név" data-de="Name" data-en="Name">Név</label>
+            <input type="text" class="form-input" placeholder="Dr. Nagy János">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="nev@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-hu="Tárgy" data-de="Betreff" data-en="Subject">Tárgy</label>
+          <input type="text" class="form-input" placeholder="">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-hu="Üzenet" data-de="Nachricht" data-en="Message">Üzenet</label>
+          <textarea class="form-textarea" placeholder=""></textarea>
+        </div>
+        <button type="submit" class="btn-primary" data-hu="Üzenet küldése" data-de="Nachricht senden" data-en="Send message">Üzenet küldése</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">|KK| LEGAL</div>
+  <div class="footer-copy">© 2026 |KK| LEGAL Ügyvédi Társulás</div>
+  <ul class="footer-links">
+    <li><a href="#about" data-hu="Rólunk" data-de="Über uns" data-en="About">Rólunk</a></li>
+    <li><a href="#team" data-hu="Csapat" data-de="Team" data-en="Team">Csapat</a></li>
+    <li><a href="#contact" data-hu="Kapcsolat" data-de="Kontakt" data-en="Contact">Kapcsolat</a></li>
+  </ul>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+const lawyers = {
+  alexi: {
+    initials: 'AJ',
+    name: 'Dr. Alexi Judit',
+    role: { hu: 'Ügyvéd · Partner', de: 'Rechtsanwältin · Partnerin', en: 'Attorney at Law · Partner' },
+    bio: {
+      hu: 'Dr. Alexi Judit költségvetési szervek és kormányzati szektorba sorolt egyéb szervezetek jogi feladatainak teljes körű ellátásában, kiemelten a belső kontrollrendszer kiépítésével és az ellenőrző szervek által elvárt vizsgálati formákra koncentráló belső szabályozó rendszerek kialakításával foglalkozik. A versenyszférában elsősorban építőipari és autóipari vállalkozások részére nyújt jogi tanácsadást.',
+      de: 'Dr. Judit Alexi ist auf die umfassende Wahrnehmung der rechtlichen Aufgaben von Haushaltsorganen und anderen Organisationen des Regierungssektors spezialisiert, insbesondere auf den Aufbau interner Kontrollsysteme und die Gestaltung interner Regulierungssysteme.',
+      en: 'Dr. Judit Alexi specialises in the comprehensive management of legal tasks for budgetary bodies and other governmental sector organisations, with particular focus on the development of internal control systems and compliance frameworks.'
+    },
+    specialties: {
+      hu: ['Megfelelési tanácsadás', 'Ingatlanjog', 'Polgári jog', 'Adatvédelem', 'Peres és peren kívüli képviselet'],
+      de: ['Compliance-Beratung', 'Immobilienrecht', 'Zivilrecht', 'Datenschutz', 'Gerichtliche und außergerichtliche Vertretung'],
+      en: ['Compliance Advisory', 'Real Estate Law', 'Civil Law', 'Data Protection', 'Litigation & ADR']
+    },
+    education: [
+      { year: '2005', text: 'ELTE Állam- és Jogtudományi Kar' },
+      { year: '2008–09', text: 'Jogi szakvizsgák' },
+      { year: '2009–', text: 'Pest Megyei Ügyvédi Kamara' }
+    ],
+    experience: [
+      { year: '2005–06', text: 'Szerencsés & Társai Ügyvédi Iroda' },
+      { year: '2006–09', text: 'Zelles & Társai Ügyvédi Iroda' },
+      { year: '2009–', text: 'Alexi Ügyvédi Iroda' },
+      { year: '2010–', text: 'Partner, |KK| LEGAL' }
+    ],
+    langs: ['HU', 'DE', 'EN']
+  },
+  kato: {
+    initials: 'KZ',
+    name: 'Dr. Kató Zoltán',
+    role: { hu: 'Ügyvéd · Partner', de: 'Rechtsanwalt · Partner', en: 'Attorney at Law · Partner' },
+    bio: {
+      hu: 'Dr. Kató Zoltán a társasági jogi struktúrák, cégjogi megoldások kialakításának és a kapcsolódó cégjogi változások levezénylésének gyakorlati szakértője. Széleskörű tapasztalatokat szerzett társaságok kereskedelmi ügyeiben nyújtott jogi tanácsadás során. Számos ingatlanokat tulajdonló társaságok felvásárlásában vett részt, és rendszeresen nyújt jogi támogatást kiskereskedelmi, iroda, illetve raktár profilú ingatlanok üzemeltetéséhez.',
+      de: 'Dr. Zoltán Kató ist praktischer Experte für die Gestaltung gesellschaftsrechtlicher Strukturen und die Durchführung gesellschaftsrechtlicher Änderungen. Er hat umfangreiche Erfahrungen in der rechtlichen Beratung bei Handelsgeschäften von Unternehmen gesammelt.',
+      en: 'Dr. Zoltán Kató is a practical expert in structuring corporate entities and managing corporate changes. He has extensive experience in legal advice on commercial matters for companies and has participated in numerous real estate acquisition transactions.'
+    },
+    specialties: {
+      hu: ['Társasági jog', 'Kereskedelmi jog', 'Ingatlanjog (tranzakciók és üzemeltetés)'],
+      de: ['Gesellschaftsrecht', 'Handelsrecht', 'Immobilienrecht (Transaktionen und Betrieb)'],
+      en: ['Corporate Law', 'Commercial Law', 'Real Estate Law (transactions & management)']
+    },
+    education: [
+      { year: '2004', text: 'ELTE Állam- és Jogtudományi Kar' },
+      { year: '2008', text: 'Jogi szakvizsgák' },
+      { year: '2008–', text: 'Budapesti Ügyvédi Kamara' }
+    ],
+    experience: [
+      { year: '2004', text: 'Jogász, Magyar Export-Import Bank Zrt.' },
+      { year: '2004–06', text: 'Haarmann Hemmelrath Ügyvédi Iroda' },
+      { year: '2006–10', text: 'bpv | LEGAL Budapest' },
+      { year: '2010–', text: 'Partner, |KK| LEGAL Budapest' }
+    ],
+    langs: ['HU', 'EN']
+  },
+  korosy: {
+    initials: 'KGY',
+    name: 'Dr. Kőrösy Gyula',
+    role: { hu: 'Ügyvéd · Partner', de: 'Rechtsanwalt · Partner', en: 'Attorney at Law · Partner' },
+    bio: {
+      hu: 'Dr. Kőrösy Gyula elsősorban a társaságok napi, operatív ügyeinek vitelében nyújt jogi segítséget. Széleskörű tapasztalatokkal bír kereskedelmi, kárrendezési, munkajogi ügyekben, rendszeresen képviseli az ügyfelek érdekeit peres ügyekben. Számos nagyobb volumenű felvásárlás és ingatlan ügylet, valamint szerződéses konstrukció kialakítását koordinálta M&A területen.',
+      de: 'Dr. Gyula Kőrösy unterstützt in erster Linie Unternehmen bei der Führung ihrer täglichen operativen Angelegenheiten. Er verfügt über umfangreiche Erfahrungen in Handels-, Schadens- und Arbeitsrechtssachen und vertritt regelmäßig die Interessen von Mandanten in Rechtsstreitigkeiten.',
+      en: 'Dr. Gyula Kőrösy primarily assists companies in the management of their day-to-day operational matters. He has extensive experience in commercial, claims management and labour law matters, and regularly represents clients in litigation.'
+    },
+    specialties: {
+      hu: ['Kereskedelmi jog', 'Ingatlanjog', 'Munkajog, vitarendezés', 'Peres és peren kívüli képviselet', 'Közigazgatási és hatósági jog', 'EU jog'],
+      de: ['Handelsrecht', 'Immobilienrecht', 'Arbeitsrecht, Streitbeilegung', 'Prozessvertretung', 'Verwaltungs- und Behördenrecht', 'EU-Recht'],
+      en: ['Commercial Law', 'Real Estate Law', 'Labour Law & Dispute Resolution', 'Litigation', 'Administrative Law', 'EU Law']
+    },
+    education: [
+      { year: '2000', text: 'Szegedi Tudományegyetem, Jogi Kar' },
+      { year: '2002', text: 'Szegedi Tudományegyetem, Közgazdaságtudományi Kar' },
+      { year: '2004', text: 'Jogi szakvizsgák' },
+      { year: '2005–', text: 'Budapesti Ügyvédi Kamara' }
+    ],
+    experience: [
+      { year: '2001–02', text: 'Határon Túli Magyarok Hivatala' },
+      { year: '2003–05', text: 'Magyar Máltai Szeretetszolgálat' },
+      { year: '2005–06', text: 'Márai & Társai Ügyvédi Iroda' },
+      { year: '2006', text: 'Haarmann Hemmelrath Ügyvédi Iroda' },
+      { year: '2006–10', text: 'bpv | LEGAL Budapest' },
+      { year: '2010–', text: 'Partner, |KK| LEGAL' }
+    ],
+    langs: ['HU', 'DE', 'EN']
+  },
+  nemeth: {
+    initials: 'NTI',
+    name: 'Dr. Németh Tamás István',
+    role: { hu: 'Ügyvéd · Partner', de: 'Rechtsanwalt · Partner', en: 'Attorney at Law · Partner' },
+    bio: {
+      hu: 'Dr. Németh Tamás elsősorban ingatlanügyletek lebonyolítása, valamint gazdasági társaságok alapítása, átalakulása során áll az ügyfelek rendelkezésére. Rendszeresen jár el öröklési jogi, hagyatéki ügyekben. Külföldön szerzett tapasztalatainak és az osztrák határ közelségének köszönhetően gyakorlatot szerzett az EU-n belüli, határon átnyúló ügyek terén.',
+      de: 'Dr. Tamás Németh steht Mandanten in erster Linie bei der Abwicklung von Immobilientransaktionen sowie bei der Gründung und Umwandlung von Handelsgesellschaften zur Verfügung. Er vertritt regelmäßig in erbrechtlichen Angelegenheiten.',
+      en: 'Dr. Tamás Németh primarily assists clients in the execution of real estate transactions and in the establishment and transformation of commercial companies. He regularly handles inheritance and estate matters.'
+    },
+    specialties: {
+      hu: ['Ingatlanjog (adásvétel, ajándékozás, haszonélvezet)', 'Gazdasági társaságok joga', 'Munkajog', 'Öröklési jog', 'EU jog (határon átnyúló ügyek)'],
+      de: ['Immobilienrecht (Kauf, Schenkung, Nießbrauch)', 'Gesellschaftsrecht', 'Arbeitsrecht', 'Erbrecht', 'EU-Recht (grenzüberschreitende Angelegenheiten)'],
+      en: ['Real Estate Law (purchase, gift, usufruct)', 'Corporate Law', 'Labour Law', 'Inheritance Law', 'EU Law (cross-border matters)']
+    },
+    education: [
+      { year: '2006–11', text: 'Pázmány Péter Katolikus Egyetem, Jog- és Államtudományi Kar' },
+      { year: '2009–10', text: 'Johannes Gutenberg-Universität Mainz' },
+      { year: '2015', text: 'Jogi szakvizsgák' },
+      { year: '2022–23', text: 'Österreichische Rechtsschule in Győr (WU-SZE)' }
+    ],
+    experience: [
+      { year: '2012–15', text: 'Ügyvédjelölt' },
+      { year: '2015–', text: 'Győr-Moson-Sopron Megyei Ügyvédi Kamara' },
+      { year: '2019–', text: 'Partner, |KK| LEGAL' },
+      { year: '2022', text: 'Rechtsanwälte Vogt und Partner, Oldenburg' }
+    ],
+    langs: ['HU', 'DE', 'EN']
+  }
+};
+
+let currentLang = 'hu';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.innerHTML = el.getAttribute('data-' + lang);
+  });
+  document.querySelectorAll('.nav-lang button').forEach(btn => btn.classList.remove('active'));
+  document.querySelector('.nav-lang button[onclick="setLang(\'' + lang + '\')"]').classList.add('active');
+}
+
+function openModal(key) {
+  const l = lawyers[key];
+  const lang = currentLang;
+  const labelMap = {
+    hu: { spec: 'Szakterületek', edu: 'Tanulmányok', exp: 'Szakmai tapasztalat', langs: 'Beszélt nyelvek' },
+    de: { spec: 'Tätigkeitsbereiche', edu: 'Ausbildung', exp: 'Berufserfahrung', langs: 'Sprachen' },
+    en: { spec: 'Practice Areas', edu: 'Education', exp: 'Professional Experience', langs: 'Languages' }
+  };
+  const lbl = labelMap[lang];
+
+  const html = `
+    <div class="modal-header">
+      <div class="modal-initials">${l.initials}</div>
+      <div class="modal-header-info">
+        <div class="modal-name">${l.name}</div>
+        <div class="modal-role">${l.role[lang]}</div>
+        <div class="team-langs">${l.langs.map(lg => `<span class="lang-badge">${lg}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-bio">${l.bio[lang]}</p>
+      <div class="modal-cols">
+        <div>
+          <div class="modal-section-title">${lbl.spec}</div>
+          <ul class="modal-list">${l.specialties[lang].map(s => `<li>${s}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <div class="modal-section-title">${lbl.edu}</div>
+          <ul class="modal-list">${l.education.map(e => `<li><strong style="color:var(--gold-dark);font-weight:400">${e.year}</strong> — ${e.text}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="modal-section-title">${lbl.exp}</div>
+      ${l.experience.map(e => `<div class="modal-exp-item"><div class="modal-exp-year">${e.year}</div><div class="modal-exp-text">${e.text}</div></div>`).join('')}
+    </div>
+  `;
+  document.getElementById('modal-inner').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOnOverlay(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ESC to close modal
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
